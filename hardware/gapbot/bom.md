@@ -1,31 +1,24 @@
-# GAPbot - High-Level Bill of Materials (BOM)
+# GAPbot — Bill of Materials (BOM)
 
-GAPbot is our ground-based autonomous hexapod, designed for complex, unstructured terrains where wheeled robots fail. Below is the high-level Bill of Materials.
+**GAPbot** (`GAPBOT_HEXAPOD_18DOF`) is a 3.8 kg, IP67-rated 18-DOF bionic hexapod (standing height: 0.22 m, footprint Ø: 0.62 m, 4.5 kg mission payload, 0.65 m/s max velocity) engineered for zero-compaction locomotion across forests, rubble, agricultural fields, and active minefields.
 
-## Compute & AI
-*   **Main Brain:** Raspberry Pi 5 (16GB RAM)
-    *   *Purpose:* Runs the core ROS 2 stack, mission control logic, and general computing.
-*   **AI Accelerator:** Hailo-8L NPU (via PCIe)
-    *   *Purpose:* Hardware-accelerated inference for real-time vision processing (YOLOv8) and environmental analysis.
-*   **Storage:** NVMe SSD (via PCIe/USB 3.1)
-    *   *Purpose:* High-speed data logging, database storage, and fast OS operations.
+## Compute & Edge AI
+* **Main Compute:** Raspberry Pi 5 (8GB/16GB RAM) running `robot_core.py`, `EdgeSystemWatchdog`, and ROS 2 Jazzy Jalisco.
+* **AI Accelerator:** Hailo-15 / Hailo-8L NPU (26 TOPS via PCIe M.2 HAT+, <15 ms inference at 2.5W).
+* **Storage:** Industrial NVMe SSD (1TB via PCIe) — zero SD cards.
+* **Power Regulation:** Dedicated 5V/5A BEC with `usb_max_current_enable=1`.
 
-## Navigation & Sensors
-*   **Vision:** High-Definition RGB/NIR Camera Array
-    *   *Purpose:* Visual SLAM, object detection, and environmental mapping.
-*   **Spatial Awareness:** 2D/3D LiDAR
-    *   *Purpose:* Real-time point cloud generation for obstacle avoidance and precise mapping.
-*   **Positioning:** RTK-GPS Module
-    *   *Purpose:* Centimeter-level absolute positioning in outdoor environments.
+## Locomotion & Safety
+* **Actuators:** 18× High-Torque Metal-Gear Serial Bus Actuators (6 legs × 3-DOF coxa/femur/tibia) with real-time current/temperature feedback.
+* **Kinematics:** 50 Hz Central Pattern Generator (CPG) + residual PPO RL (Gazebo Harmonic Sim2Real) with **Split-Belly** upside-down inversion recovery.
+* **Functional Safety:** ISO 13849-1 Performance Level d (PL d) E-stop & ISO 10218 compliant GSL deterministic motion limits.
 
-## Actuation & Power
-*   **Servo Controllers:** PCA9685 I2C PWM Drivers
-    *   *Purpose:* Precise control of the 18 high-torque servos.
-*   **Motors:** 18x High-Torque Servos
-    *   *Purpose:* Actuation of the hexapod legs for complex kinematics and gait control.
-*   **Power System:** High-Capacity LiPo/Li-Ion Battery Pack with Smart BMS
-    *   *Purpose:* Sustained power delivery with intelligent monitoring and safety features.
+## Specialized Payloads & Sensors
+* **C-IED Demining Head (NATO STANAG 4680):** 0.5–4.0 GHz Stepped-Frequency Continuous-Wave (SFCW) GPR (35 cm depth for PMN-2, VS-50, PFM-1) + Pulse-Induction EMI coil + `mine_marker_link` physical marker dispenser.
+* **Perception Suite:** 360° 2D/3D LiDAR SLAM, Corax Vision Stereo Camera, 6-Axis IMU, Bioacoustic Array, RTK-GPS.
+* **Agritech & Logistics Toolheads:** Soil moisture/pH/NPK probes, velocity-adaptive PWM VRA spot-sprayer, 8 m UHF EPC Gen2 RFID reader.
 
-## Communication
-*   **Mesh Networking:** B.A.T.M.A.N.-adv Mesh Node
-    *   *Purpose:* Decentralized communication with the GAPdrone and other ecosystem agents.
+## Airlift, Power & Mesh
+* **Aerial Airlift Latch:** Dorsal ferromagnetic grapple target (`docking_latch_link`) for GAPdrone's 5.5 kg Electro-Permanent Magnetic Winch.
+* **Energy System:** Dual hot-swappable 4S LiFePO4/Li-Ion packs + dorsal MPPT solar arrays (`solar_seek.py` Sun Bathing Mode) + <45s GAPpod pneumatic swap.
+* **Mesh & PQC:** B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`) + NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65).

@@ -5,6 +5,17 @@ All notable changes to the public architectural repository of the GAP ecosystem 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-11-23
+
+### Added
+- **5-Pillar GAP Ecosystem Documentation:** Aligned repository with `https://coraxcolab.com`, covering **GAP Platform**, **GAPbot** (18-DOF hexapod), **GAPcrawler** (18.5 kg tracked manipulator / 30 kg crane), **GAPdrone** (14.2 kg MTOW / 5.5 kg magnetic winch), and **GAPpod** (2.4 kW solar / 15 kWh LiFePO4 / <45s pneumatic swap / 1.2 kW inductive pad).
+- **8 Operational Domains (`docs/04-operational-domains.md`):** Documented Industry 4.0 (AAS v3.0 / SAP S/4HANA PM), Urban Infrastructure (Smart BMS / ≥74 dB leak), Precision Agriculture (2D IDW / VRA), SAR (36.8°C LWIR / 50 Hz override), Defense C-IED (NATO STANAG 4680 / 2982), Commercial Forestry (EUDR 2023/1115 / EU TRACES / Biometria VIOL 3 / StanForD 2010), Mining & Hazmat (10 Hz multi-gas / Hilbert NDT / XRF KM/MKM), and Energy Microgrids.
+- **Hardware BOMs:** Added [`hardware/gapcrawler/bom.md`](./hardware/gapcrawler/bom.md) and [`hardware/gappod/bom.md`](./hardware/gappod/bom.md), and updated `gapbot` and `gapdrone` BOMs.
+- **ROS 2 Public Interfaces:** Added `SwarmCapabilityBid.msg`, `HazmatTelemetry.msg`, `MicrogridStatus.msg`, and `BatterySwapRequest.srv` to `public_interfaces`.
+
+### Changed
+- Updated `README.md`, `ARCHITECTURE.md`, `BOM.md`, `SECURITY.md`, `SIMULATION.md`, and `docs/*` to reflect ROS 2 Jazzy, Gazebo Harmonic Sim2Real, NIST FIPS 203/204 Post-Quantum Cryptography, B.A.T.M.A.N.-adv `bat0` mesh, Hailo-15/8L 26 TOPS benchmarks, and the Master System Audit 2026 (1.245 MSEK IP Valuation).
+
 ## [1.1.0] - 2024-04-18
 
 ### Added
@@ -15,11 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Containerization support with `Dockerfile`, `docker-compose.yml`, and `.devcontainer`.
 - `SIMULATION.md` and stub Gazebo world files to document SITL/HITL testing procedures.
 - Developer ergonomics via root `Makefile`.
-- Issue and Pull Request templates for open-source community engagement.
 
 ### Changed
 - Refactored `public_interfaces` into a strictly compliant `ament_cmake` ROS 2 package.
-- Updated `CONTRIBUTING.md` and `SECURITY.md` to reflect new security paradigms regarding the Zero-Trust mesh network.
+- Updated `CONTRIBUTING.md` and `SECURITY.md` to reflect Zero-Trust mesh network paradigms.
 
 ## [1.0.0] - 2023-11-05
 

@@ -1,0 +1,15 @@
+# BatterySwapRequest.srv
+# Service interface for GAPpod's <45-second 6-cartridge pneumatic battery
+# swap carousel and Ground Bay docking tunnel.
+
+# Request
+string unit_id
+string unit_type        # "GAPbot" or "GAPcrawler"
+float32 current_soc_pct
+bool urgent_cbba_priority
+---
+# Response
+bool accepted
+uint8 assigned_carousel_slot
+float32 estimated_swap_time_sec
+string status_message

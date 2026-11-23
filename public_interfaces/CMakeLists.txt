@@ -12,6 +12,10 @@ find_package(std_msgs REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/AIInferenceResult.msg"
+  "msg/HazmatTelemetry.msg"
+  "msg/MicrogridStatus.msg"
+  "msg/SwarmCapabilityBid.msg"
+  "srv/BatterySwapRequest.srv"
   "srv/PayloadDrop.srv"
   DEPENDENCIES geometry_msgs std_msgs
 )

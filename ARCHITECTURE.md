@@ -1,90 +1,124 @@
 <div align="center">
   <h1 style="color: #10b981;">🏗️ GAP Ecosystem Architecture: Archival Index</h1>
 
-  [![Edge AI](https://img.shields.io/badge/Edge_AI-Hailo--8-FF4F00?style=for-the-badge&logo=linux&logoColor=white)](https://hailo.ai/)
-  [![ROS 2](https://img.shields.io/badge/ROS_2-Humble%20%7C%20Jazzy-22314E?style=for-the-badge&logo=ros&logoColor=white)](https://docs.ros.org/)
-  [![B.A.T.M.A.N.](https://img.shields.io/badge/Mesh-B.A.T.M.A.N.--adv-0099cc?style=for-the-badge)](https://www.open-mesh.org/projects/batman-adv/wiki)
+  [![Edge AI](https://img.shields.io/badge/Edge_AI-Hailo--15%20%7C%208L_(26_TOPS)-FF4F00?style=for-the-badge&logo=linux&logoColor=white)](https://hailo.ai/)
+  [![ROS 2](https://img.shields.io/badge/ROS_2-Jazzy%20%7C%20Humble-22314E?style=for-the-badge&logo=ros&logoColor=white)](https://docs.ros.org/)
+  [![B.A.T.M.A.N.](https://img.shields.io/badge/Mesh-B.A.T.M.A.N.--adv_(bat0)-0099cc?style=for-the-badge)](https://www.open-mesh.org/projects/batman-adv/wiki)
+  [![PQC](https://img.shields.io/badge/NIST_PQC-FIPS_203%2F204-0ea5e9?style=for-the-badge)](https://coraxcolab.com/en/tjanster/security)
 </div>
 
-This document provides a highly structured, data-dense overview of the Corax CoLAB Green Automated Platform (GAP) architecture. It details the precise interaction between the aerial unit (GAPdrone), ground unit (GAPbot), and our zero-trust decentralized network topology.
+This document provides a structured overview of the Corax CoLAB **Green Automated Platform (GAP)** architecture. It details the 100% on-premises orchestration engine, the 4-unit cyber-physical fleet (**GAPbot**, **GAPcrawler**, **GAPdrone**, **GAPpod**), and the post-quantum Zero-Trust B.A.T.M.A.N.-adv Layer-2 mesh topology.
 
 <details open>
-<summary><b>🏢 Architectural Alignment by Vertical</b></summary>
+<summary><b>🏢 Architectural Alignment Across 8 Operational Domains</b></summary>
 <br>
-The architecture below is designed to be horizontally scalable across our four core verticals:
+Driven by the <strong>Universal Cross-Domain Capability Matrix</strong> and decentralized <strong>Consensus-Based Bundle Algorithm (CBBA)</strong>, the architecture scales horizontally across eight domains:
 <ul>
-  <li><b>Industry:</b> Predictive maintenance pipelines via structural digital twins.</li>
-  <li><b>Infrastructure:</b> 4D audit trails for urban planning and compliance.</li>
-  <li><b>Agritech:</b> Decentralized swarm mapping for EUDR 'first-mile traceability', full integration of Biometria's classification matrix (VIOL 3 / papiNet), and StanForD 2010 support.</li>
-  <li><b>Emergency Response:</b> Infrastructure-less mesh networking in denied environments.</li>
+  <li><b>1. Industry 4.0 & Logistics:</b> RAMI 4.0 / AAS v3.0 digital twins (<code>AASScadaBridge</code>), OPC-UA/Modbus/MQTT, automated SAP S/4HANA PM & IBM Maximo work orders, 8 m UHF EPC Gen2 RFID.</li>
+  <li><b>2. Urban Infrastructure & Smart BMS:</b> District heating substation thermal + ≥74 dB acoustic leak patrols (<code>UrbanFacilityManager</code>), Matter/Thread/Zigbee/BACnet/IP, non-chemical landscaping.</li>
+  <li><b>3. Precision Agriculture:</b> 2D IDW soil moisture grids, VRA spot-spraying (up to 85% chemical reduction), YOLOv8m leaf pathology (&lt;15 ms), Bayesian GDD + NDVI yield forecasting.</li>
+  <li><b>4. Search & Rescue (SAR):</b> Instant <code>bat0</code> mesh deployment, 4K RGB + 36.8°C LWIR + bioacoustic verification, 50 Hz life-critical emergency override, breadcrumb mesh relays.</li>
+  <li><b>5. Defense & Humanitarian Demining (C-IED):</b> NATO STANAG 4680 (0.5–4.0 GHz SFCW GPR 35 cm + Pulse-Induction EMI), GAPdrone 5.5 kg airlift insertion, FIPS 204 signed STANAG 2982 / UNMAS export.</li>
+  <li><b>6. Commercial Forestry (GAP ForestFlow):</b> EUDR 2023/1115 GeoJSON + EU TRACES SOAP (<code>traces_soap_bridge.py</code>), Biometria VIOL 3 (papiNet), StanForD 2010 XML, ESRS E4 biodiversity, 30 kg windthrow clearance.</li>
+  <li><b>7. Mining, Hazmat & Remediation:</b> 10 Hz CH4/CO/H2S/O2 <code>GasDetectionEngine</code>, <code>chemotactic_gas_navigator.py</code>, XRF As/Pb/Cd spectrometry (KM/MKM), Hilbert Ultrasonic NDT, 3D <code>VoxelContaminationMap</code>.</li>
+  <li><b>8. Energy Infrastructure & Microgrids:</b> GAPpod 2.4 kW dual-axis solar + 15 kWh LiFePO4 + &lt;45s swap + 1.2 kW inductive pad, HV corridor thermal/corona patrol, wind turbine NDT.</li>
 </ul>
 </details>
 
+---
 
-## 🌐 System Context: Decentralized Swarm Topology
+## 🌐 System Context: Sovereign 5-Pillar Swarm Topology
 
-The GAP ecosystem relies on a robust, decentralized network for mission-critical operations in unstructured, remote environments. We utilize the **B.A.T.M.A.N.-adv (Better Approach To Mobile Adhoc Networking)** mesh protocol to ensure resilient, infrastructure-less communication.
+The GAP ecosystem runs **100% on-premises** (air-gapped ready) with zero mandatory cloud dependency. All four field units communicate over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** (3.4 ms latency, resilient to 40% packet loss) encrypted with **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)**.
 
 ```mermaid
 flowchart TD
-    subgraph "Web3 & Operations"
-        Operator[Operator Dashboard <br/> React / Three.js / Vite]
-        Ledger[(Web3 Audit Ledger <br/> Quantum-Resistant)]
-        Operator <-->|Telemetry & Commands| MeshNetwork
-        Operator -->|Immutable Logs| Ledger
+    subgraph "100% On-Premises GAP Platform"
+        UI["Mission Control UI<br/>(Electron / React / Vite / 4D Twin)"]
+        Core["Hybrid Core (gap_complete_system.py)<br/>FastAPI (main.py) + Flask (app.py)"]
+        DB[("4 Isolated Schemas (SQLite WAL / PostgreSQL)<br/>gap.db | gap_security.db | technical_kb.db | telemetry.db")]
+        UI <--> Core
+        Core <--> DB
     end
 
-    subgraph "GAP Swarm Mesh (B.A.T.M.A.N.-adv)"
-        MeshNetwork((Decentralized <br/> Mesh Network <br/> CBBA Task Dist.))
+    subgraph "B.A.T.M.A.N.-adv Layer-2 Mesh (bat0) + NIST FIPS 203/204 PQC"
+        Mesh(("Decentralized Mesh<br/>CBBA Task Auctioning"))
     end
 
-    subgraph "Ground Node: GAPbot"
-        GAPbot[GAPbot <br/> Edge AI / SLAM]
-        GAPbot <-->|Swarm Data| MeshNetwork
+    Core <-->|"PQC mTLS / MQTT"| Mesh
+
+    subgraph "Hardware Triad + Base Station"
+        Bot["GAPbot (3.8 kg, 18-DOF)<br/>Hailo 26 TOPS | CPG+PPO | STANAG 4680 GPR/EMI"]
+        Crawler["GAPcrawler (18.5 kg, Tracked)<br/>30 kg 3-DOF Crane | Hilbert NDT | 10 Hz Hazmat"]
+        Drone["GAPdrone (14.2 kg MTOW)<br/>5.5 kg Magnetic Winch | FAST-LIO2 | FLIR LWIR"]
+        Pod["GAPpod (Off-Grid Base Station)<br/>2.4 kW Solar | 15 kWh LiFePO4 | 45s Swap | 1.2 kW Pad"]
     end
 
-    subgraph "Aerial Node: GAPdrone"
-        GAPdrone[GAPdrone <br/> Edge AI / LiDAR]
-        GAPdrone <-->|Swarm Data| MeshNetwork
-    end
-
-    classDef operator fill:#22314E,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef mesh fill:#129532,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef node fill:#3776AB,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef ledger fill:#8A2BE2,stroke:#fff,stroke-width:2px,color:#fff;
-
-    class Operator operator;
-    class MeshNetwork mesh;
-    class GAPbot node;
-    class GAPdrone node;
-    class Ledger ledger;
+    Bot <--> Mesh
+    Crawler <--> Mesh
+    Drone <--> Mesh
+    Pod <--> Mesh
+    Drone <-->|"5.5 kg Magnetic Airlift<br/>(docking_latch_link)"| Bot
+    Bot <-->|"<45s Pneumatic Swap"| Pod
+    Crawler <-->|"<45s Swap / DC Dock"| Pod
+    Drone <-->|"1.2 kW Inductive Pad"| Pod
 ```
 
-## 🦅 GAPdrone: Hardware & Software Interface
+---
 
-The GAPdrone's internal architecture is designed around "Edge-First" principles, enabling complex AI inference and autonomous flight control locally. We utilize an asynchronous ROS 2 architecture and bridge it directly to the PX4 Autopilot using MicroXRCE-DDS.
+## 🧠 Hybrid Backend Core & 4-Database Isolation
+
+To minimize attack surface while maximizing real-time throughput, GAP separates transactional governance from high-frequency telemetry:
+* **FastAPI (`main.py`):** Asynchronous high-frequency telemetry, ROS 2 WebBridge streaming, `patrol_endpoints.py`, and `xai_endpoints.py` (EU AI Act Explainable AI).
+* **Flask (`app.py`):** Transactional RBAC (`granular_rbac.py`), JWT/2FA (`auth.py`), and cryptographic audit ledgers (`audit_manager.py`).
+* **38 Core Feature Modules & 200+ Plugins:** Including 165+ AI modules, 15+ industrial protocols (`protocol_manager.py` for OPC-UA, Modbus RTU/TCP, Ethernet/IP, BACnet, MQTT), and 50+ Zero-Trust security modules (`encryption.py`, `ai_threat_detection_advanced.py`, `mqtt_command_authorizer.py`).
+* **Four Isolated Databases (SQLite WAL / PostgreSQL):**
+  1. `gap.db`: Swarm state (GAPbot, GAPcrawler, GAPdrone, GAPpod), CBBA task bundles, and AAS v3.0 digital twin models.
+  2. `gap_security.db`: NIST FIPS 203/204 keys, RBAC roles, JWTs, audit trails, and quantum-safe A/B OTA manifests.
+  3. `technical_kb.db`: Hailo HEF / YOLOv8m weights, Gazebo Harmonic PPO RL checkpoints, StanForD 2010 templates, and STANAG 4680 dielectric libraries.
+  4. `telemetry.db`: 50 Hz kinematics, 10 Hz Hazmat gas profiles, Hilbert NDT waveforms, and `bat0` mesh topology.
+
+---
+
+## 🔄 5-Stage Automated Aerial Airlift & Pit-Stop Loop
 
 ```mermaid
 sequenceDiagram
-    participant Camera as Camera / LiDAR Sensor
-    participant NPU as Hailo-8 NPU (Edge AI)
-    participant ROS2 as ROS 2 Brain Node (RPi 5)
-    participant DDS as MicroXRCE-DDS Agent
-    participant PX4 as Pixhawk 6C (PX4)
-    participant Actuator as Servo / Payload Release
+    participant Drone as GAPdrone (14.2 kg MTOW)
+    participant Bot as GAPbot (3.8 kg Hexapod)
+    participant Pod as GAPpod (2.4 kW Microgrid)
 
-    Camera->>NPU: Raw Video / Point Cloud
-    Note over NPU: Real-time Biological Classification
-    NPU->>ROS2: AI Inference Results (Bounding Boxes)
-    Note over ROS2: Process Inference & Generate Command
-    ROS2->>DDS: Publish Command (e.g., VEHICLE_CMD_DO_SET_ACTUATOR)
-    DDS->>PX4: Translate to RTPS / MAVLink
-    PX4->>Actuator: Actuate Payload Release
+    Drone->>Bot: 1. Visual Rendezvous & ±2 cm Hover (Fiducial Beacon)
+    Drone->>Bot: 2. Engage 5.5 kg Electro-Permanent Magnetic Winch (docking_latch_link)
+    Bot->>Drone: 3. Fold 18-DOF Legs into Aerodynamic Transport Posture
+    Note over Drone,Bot: 4. Downwash-Compensated Traverse over River / Rubble / Minefield
+    Drone->>Bot: 5. Soft Touchdown & Zero-Power Magnet Disengage
+    Bot->>Bot: Execute STANAG 4680 GPR/EMI Sweep or VRA
+    Bot->>Pod: Autonomous Ground Bay Entry (<45s Pneumatic Battery Swap)
+    Drone->>Pod: Autonomous Aerial Bay Landing (1.2 kW Inductive Charging)
+    Pod-->>Drone: Sync FIPS 204 Signed Logs via B.A.T.M.A.N.-adv / Starlink
 ```
 
-### Key Architectural Interfaces:
-1.  **AI Inference Pipeline:** High-bandwidth data flows directly from sensors to the **Hailo-8 NPU**, generating structured data (bounding boxes, classifications) for the ROS 2 environment.
-2.  **ROS 2 to PX4 Bridge:** The Companion Computer (Raspberry Pi 5) communicates with the Flight Controller (Pixhawk 6C) via **MicroXRCE-DDS** over a dedicated UART link (TELEM2). This eliminates the overhead and complexities of MAVProxy, providing a streamlined, low-latency control interface.
-3.  **Actuation:** High-level AI decisions are translated into specific `VEHICLE_CMD_DO_SET_ACTUATOR` commands within ROS 2, which are then reliably executed by the Pixhawk 6C to interact with the physical world (e.g., triggering the payload release mechanism).
+---
 
-> ⚠️ **Note:** The exact definitions of the custom ROS 2 messages (`.msg`) and services (`.srv`) can be found in the `public_interfaces` directory. Core proprietary logic executing these interfaces is maintained in Corax CoLAB's private repositories.
+## 🦅 GAPdrone: Hardware & Software Interface
+
+The GAPdrone bridges its Companion Computer (running ROS 2 Jazzy + Hailo NPU) directly to the **Pixhawk 6X / 6C** flight controller via **MicroXRCE-DDS** over dedicated UART (`TELEM2`), eliminating legacy MAVProxy overhead.
+
+```mermaid
+sequenceDiagram
+    participant Sensors as 4K Vision / FLIR LWIR / 3D LiDAR
+    participant NPU as Hailo-15 / 8L NPU (26 TOPS)
+    participant ROS2 as ROS 2 Jazzy Brain Node
+    participant DDS as MicroXRCE-DDS Agent
+    participant PX4 as Pixhawk 6X (PX4)
+    participant Actuator as Magnetic Winch / Payload
+
+    Sensors->>NPU: Raw Video / Point Cloud
+    NPU->>ROS2: Inference Results (<15 ms)
+    ROS2->>DDS: Publish Offboard / Actuator Command
+    DDS->>PX4: RTPS / uORB Bridge
+    PX4->>Actuator: Actuate 5.5 kg Magnetic Winch / Payload
+```
+
+> ⚠️ **Note:** Public ROS 2 message (`.msg`) and service (`.srv`) definitions are located in [`public_interfaces/`](./public_interfaces). Proprietary SLAM, RL policies, and cryptographic implementations reside in Corax CoLAB's private repositories.

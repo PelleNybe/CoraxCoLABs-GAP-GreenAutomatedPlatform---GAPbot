@@ -1,76 +1,31 @@
-# GAP System (Green Automated Platform & GAPbot)
+# GAP System (Green Automated Platform & 4-Unit Autonomous Swarm)
 
-**Developed and maintained by [Corax CoLAB](https://coraxcolab.com)**
+**Developed and maintained by [Corax CoLAB AB](https://coraxcolab.com)**
 
-This repository outlines the architecture for the Green Automated Platform (GAP) and the physical GAPbot. Corax CoLAB operates at the intersection of deep tech, biological reality, and robotics. Our mission is Intelligent Automation—creating autonomous agents capable of navigating, analyzing, and acting in unstructured and challenging physical environments. 
-
-The GAP ecosystem is an enterprise-grade, edge-native solution designed for sustainable operations, precision agriculture (AgTech), and resource optimization. By combining decentralized IoT sensor networks, Web3 data integrity, and local AI inference via hardware accelerators, we bridge the gap between digital intelligence and the physical ecosystem.
+Corax CoLAB operates at the intersection of autonomous multi-modal robotics, sub-15ms Hailo Edge AI, and regulatory-grade industrial, forestry, and defense compliance. The Green Automated Platform (GAP) is a **100% on-premises** orchestration engine uniting a 4-unit cyber-physical fleet—**GAPbot**, **GAPcrawler**, **GAPdrone**, and **GAPpod**—over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** secured by **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)** Post-Quantum Cryptography.
 
 ---
 
-## Directory Structure
+## The 5-Pillar Ecosystem
 
-*   `/gap`: The core cloud and edge management platform.
-    *   `/gap/backend_core`: The main API, written in Python, managing data synchronization, business logic, user management, and AI interactions.
-    *   `/gap/frontend_core`: The React-based web dashboard (Mission Control) built with Vite and Tailwind CSS.
-    *   `/gap/orchestrator`: Handles the high-level planning and coordination of missions for connected devices.
-    *   `/gap/cloud_monitor`: Monitors edge device health and synchronizes local SQLite data to the cloud (Supabase) when connectivity is available.
-    *   `/gap/edge_ai`: Contains services for running AI inference on edge devices (like the Hailo-8L).
-    *   `/gap/security`: Handles cryptographic functions like the Web3 Audit Ledger.
-    *   `/gap/hardware`: Contains definitions for hardware monitoring (e.g., environment sensors, power).
-    *   `/gap/tools`: Various utilities for simulating data and scenarios.
-*   `/gapbot`: The software stack for the physical hexapod robot.
-    *   `/gapbot/src`: The main source code.
-        *   `/gapbot/src/core`: Contains the core logic for the robot, including synthetic hardware interfaces, MQTT listeners, config management, and various AI integrations.
-        *   `/gapbot/src/gapbot_pkg`: The ROS 2 package containing the main operational nodes.
-            *   `nodes/hexapod_controller.py`: The main controller translating commands into motor movements.
-            *   `nodes/autonomous_navigation.py`: The navigation stack using RTK-GPS and Lidar.
-        *   `/gapbot/src/hardware`: Hardware Abstraction Layer (HAL) modules (e.g., camera, sensors).
-        *   `/gapbot/src/energy`: Battery and charging management modules.
-    *   `/gapbot/config`: Configuration files for the robot's hardware and environments.
-    *   `/gapbot/docker`: Dockerfiles for containerizing the robot's stack.
-    *   `/gapbot/ros2_bridge`: A bridge to connect the ROS 2 environment with the broader GAP ecosystem.
-    *   `/gapbot/kinematics`: Hexapod kinematics and control.
-*   `/docs`: Extensive system documentation.
+1. **GAP Platform (100% On-Premises Brain):** Hybrid FastAPI (`main.py`) + Flask (`app.py`) core (`gap_complete_system.py`) across 4 isolated schemas (`gap.db`, `gap_security.db`, `technical_kb.db`, `telemetry.db` in SQLite WAL or PostgreSQL), Universal Cross-Domain Capability Matrix, decentralized CBBA task auctioning (<14.8 ms), AAS v3.0 / RAMI 4.0 digital twins, 4D Time-Slider, 38 core feature modules, and 200+ plugins.
+2. **GAPbot (18-DOF Bionic Hexapod):** 3.8 kg, 4.5 kg payload, IP67, 50 Hz CPG + PPO RL gait (Gazebo Harmonic Sim2Real), Split-Belly invertible kinematics, RPi 5 + Hailo-15/8L (26 TOPS, <15 ms), NATO STANAG 4680 SFCW GPR (0.5–4.0 GHz, 35 cm) + EMI demining head, `mine_marker_link`, `docking_latch_link`, `solar_seek.py`, and <45s GAPpod swap.
+3. **GAPcrawler (Tracked Heavy Manipulator):** 18.5 kg, 0.18 m clearance, 6h runtime, dual caterpillar tracks with regenerative braking, 3-DOF hydraulic/electric crane (30.0 kg lift, 0.95 m reach), `UltrasonicNDTEngine` (Hilbert A-scan), 10 Hz `GasDetectionEngine` (CH4/CO/H2S/O2) + `chemotactic_gas_navigator.py`, XRF `SpectrometryEngine` (As/Pb/Cd vs EPA KM/MKM), and `VoxelContaminationMap`.
+4. **GAPdrone (Heavy-Lift Aerial Winch):** 14.2 kg MTOW, 12 km range, 14 m/s wind rating, 300 m AGL, Pixhawk 6X + ROS 2 Jazzy / MicroXRCE-DDS, 5.5 kg Electro-Permanent Magnetic Airlift Winch, Corax Vision 4K + FLIR radiometric LWIR (36.8°C SAR) + 5-band NDVI/NDRE/VARI/GLI, FAST-LIO2 3D LiDAR SLAM (Ouster OS0 / Livox Mid-360), and 1.2 kW wireless inductive charging.
+5. **GAPpod (Autonomous Off-Grid Base Station):** IP67 tactical shelter, 2.4 kW dual-axis sun-tracking bifacial solar array, 15 kWh LiFePO4 buffer (>6,000 cycles), 6-cartridge <45s pneumatic battery swap carousel, 1.2 kW Qi/WPC inductive Aerial Bay, drive-in Ground Bay with brass DC pins, ultrasonic anemometer (14 m/s flight interlock), B.A.T.M.A.N.-adv mast, and Starlink edge gateway.
 
-## Frameworks and Dependencies
+## 8 Operational Domains
+1. **Industry 4.0 & Logistics** (AAS v3.0 / OPC-UA / SAP S/4HANA PM / IBM Maximo / 8 m UHF RFID)
+2. **Urban Infrastructure & Smart BMS** (≥74 dB acoustic steam leak / LWIR / Matter / Thread / BACnet/IP)
+3. **Precision Agriculture** (2D IDW soil moisture / VRA PWM spot-spraying / YOLOv8m pathology / Bayesian GDD+NDVI)
+4. **Search & Rescue (SAR)** (36.8°C LWIR + 4K RGB + bioacoustics / 50 Hz emergency override / breadcrumb relays)
+5. **Defense & Humanitarian Demining (C-IED)** (STANAG 4680 SFCW GPR + EMI / 5.5 kg airlift / STANAG 2982 & UNMAS PQC)
+6. **Commercial Forestry (GAP ForestFlow)** (EUDR 2023/1115 / `traces_soap_bridge.py` / StanForD 2010 / Biometria VIOL 3 / ESRS E4)
+7. **Mining, Hazmat & Remediation** (10 Hz multi-gas / chemotactic plume tracing / Hilbert NDT / XRF KM/MKM)
+8. **Energy Infrastructure & Microgrids** (GAPpod 2.4 kW solar / 45s swap / HV corridor thermal & corona / wind NDT)
 
-*   **Backend (Python)**: FastAPI, Uvicorn, Flask, SQLAlchemy, Alembic, Pydantic, Requests.
-*   **Frontend (Node.js)**: React, Vite, Tailwind CSS, React Router.
-*   **Robotics (Python/C++)**: ROS 2 (Jazzy Jalisco), rclpy.
-*   **AI/ML (Python)**: PyTorch, Torchvision, Ultralytics (YOLO), OpenCV, TensorFlow, Scikit-learn, DVCLive.
-*   **IoT/Communication**: Paho-MQTT, WebSockets, Asyncua.
-*   **Security/Cryptography**: Liboqs-python (Quantum-resistant algorithms like Falcon/Kyber), Web3, Cryptography, PyJWT, Passlib.
-*   **Hardware Control**: Adafruit-Blinka, RPi.GPIO, gpiozero, smbus2, pyserial.
-
-## Hardware Interfaces and Pinouts
-
-The system utilizes several standard interfaces:
-
-*   **I2C**: Extensively used for sensors (BMP280, ADS1115) and specifically for the PCA9685 PWM drivers controlling the 18 servos of the hexapod legs.
-*   **GPIO**: Used for direct control of simpler components (LEDs, relays, simple sensors) and interrupts. The `RPi.GPIO` and `gpiozero` libraries are utilized.
-*   **SPI**: Used for high-speed communication with certain peripherals like displays or specific sensors.
-*   **UART/Serial**: Used for communication with components like RTK-GPS modules or Lidar sensors.
-*   **PCIe**: Crucially used for the Hailo-8L AI Accelerator and the NVMe SSD on the Raspberry Pi 5 to achieve high throughput for vision processing and database operations.
-
-## General Module Purposes
-
-*   **API (`/gap/backend_core`)**: Serves as the central nervous system, providing REST endpoints for the frontend, receiving telemetry from edge devices, and coordinating with the cloud database.
-*   **Dashboard (`/gap/frontend_core`)**: Provides a Mission Control interface for operators to monitor fleets, view live AI inference feeds, and manually control hardware.
-*   **Orchestrator (`/gap/orchestrator`)**: Takes user-defined goals (e.g., "scan sector A") and translates them into actionable `Mission` and `MissionStep` objects for the edge devices.
-*   **Sync Service (`/gap/cloud_monitor/sync_service.py`)**: A critical edge component that watches the local high-speed SQLite database and pushes updates to the cloud (Supabase) in the background to maintain the "Edge First" offline capability.
-*   **MQTT Listener (`/gapbot/src/core/modules/communication/mqtt_listener.py`)**: The primary local bridge for the robot, subscribing to topics like `gapbot/1/command/move` and translating JSON payloads into physical hardware actions or ROS 2 messages.
-*   **ROS 2 Nodes (`/gapbot/src/gapbot_pkg/nodes`)**: Implement the core robotic autonomy. The `hexapod_controller` manages gait and leg positioning, while `autonomous_navigation` fuses GPS and Lidar data to plan paths and avoid obstacles.
-*   **AI Inference (`/gap/edge_ai`, `/gapbot/src/core/modules/vision`)**: Captures camera feeds, runs them through the Hailo-8L NPU using models like YOLOv8, and outputs bounding boxes, classifications, or environmental insights.
-*   **Audit Ledger (`/gap/security/audit_ledger.py`)**: Ensures data integrity by cryptographically signing critical events (like mode changes or safety stops) and optionally anchoring them to a Web3 blockchain.
-
----
-## Recent Mission Control Additions (Frontend)
-The React/Vite based Mission Control dashboard has been significantly upgraded with the following components in `mission-control/src/`:
-
-*   **App.tsx**: The main dashboard layout integrating the new components.
-*   **Telemetry.tsx**: Visualizes real-time metrics (battery, CPU, memory, network, structural integrity).
-*   **VisionStream.tsx**: Renders the live video feed with bounding boxes (YOLOv8 object detection) from the edge device.
-*   **LidarMap.tsx**: A WebGL/Three.js based visualization of the 2D/3D point cloud data for situational awareness.
-*   **DigitalTwin.tsx**: A synchronized 3D representation of the GAPbot's physical state and kinematics.
-*   **AuditLedger.tsx**: A UI for viewing the Web3 cryptographically signed event log ensuring data integrity.
+## Frameworks, Benchmarks & Compliance
+* **Robotics & Simulation:** ROS 2 Jazzy Jalisco, Gazebo Harmonic Sim2Real, Pixhawk 6X/6C via MicroXRCE-DDS.
+* **Edge AI Benchmarks:** Hailo-15 / Hailo-8L (26 TOPS @ 2.5W, 35 FPS YOLOv8m, 8 ms latency) vs Cloud T4 GPU (70–250W+, 80–200 ms+); up to 80% energy reduction.
+* **Security & Standards:** NIST FIPS 203 (ML-KEM-768), NIST FIPS 204 (ML-DSA-65 / Falcon-512), EU AI Act (`xai_endpoints.py`), EU Data Act Art. 36 (`Terminatable` multisig), Digital Battery Passport (`DIN DKE SPEC 99100`), CSRD/ESRS iXBRL, ISO 13849-1 PL d, ISO 10218, CycloneDX SBOM (`/api/compliance/sbom`).
+* **Valuation:** Master System Audit 2026 — 1.245 MSEK IP Valuation (830h @ 1,500 SEK/h).

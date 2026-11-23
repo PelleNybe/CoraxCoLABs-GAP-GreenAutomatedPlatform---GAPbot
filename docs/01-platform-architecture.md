@@ -1,36 +1,44 @@
-# 🌐 Platform Architecture: The Edge-First Approach
+# 🌐 Platform Architecture: 100% On-Premises, Local-First & Post-Quantum
 
 <div align="center">
   <img src="../assets/coraxcolabloggarund.png" alt="Corax CoLAB Logo" width="100" />
 </div>
 
-The Green Automated Platform (GAP) is built on a fundamental principle: **Biological environments lack reliable internet.** Therefore, the system is designed to be fully autonomous and "Edge-First."
+The **Green Automated Platform (GAP)** is built on a sovereign, **100% on-premises, local-first** architecture engineered for air-gapped defense, critical infrastructure, and remote biological environments with zero cloud dependency.
 
 <img src="../assets/dashboard-preview.png" alt="Mission Control Dashboard Preview" width="100%" />
 
-<div align="center">
-  <img src="../assets/ai-concept.png" alt="Edge AI Architecture Concept" width="80%" style="border-radius: 10px; margin: 20px 0;" />
-</div>
+## 1. Hybrid Backend Core & 4-Database Isolation
 
-## 1. Decentralized Edge Compute & Off-Grid Networking
-Unlike traditional cloud-dependent IoT systems, GAP processes critical data locally. The central API (`/gap/backend_core`) runs entirely on the physical edge device (e.g., the Raspberry Pi 5).
-* **Local High-Speed Storage:** Telemetry and mission data are logged to a local SQLite database residing on a high-speed NVMe SSD via PCIe/USB 3.1.
-* **Offline Autonomy:** If connectivity is lost, the GAPbot and local sensors continue to execute their `Mission` and `MissionStep` objects autonomously.
-* **B.A.T.M.A.N.-adv Mesh & CBBA:** The swarm communicates via a decentralized mesh network and distributes tasks autonomously using the CBBA algorithm, completely independent of the internet.
+GAP is unified via `gap_complete_system.py` with over 153 API endpoint files, combining:
+* **FastAPI (`main.py`):** High-frequency asynchronous telemetry, ROS 2 WebBridge streaming, `patrol_endpoints.py`, and `xai_endpoints.py` (EU AI Act Explainable AI).
+* **Flask (`app.py`):** Transactional RBAC governance (`granular_rbac.py`), JWT/2FA (`auth.py`), and cryptographic audit logging (`audit_manager.py`).
+* **38 Core Feature Modules & 200+ Plugins:** Including 165+ AI modules, 15+ industrial protocols (`protocol_manager.py` for OPC-UA / AAS v3.0, Modbus RTU/TCP, Ethernet/IP, BACnet, MQTT), and 50+ Zero-Trust security modules.
 
-## 2. Cloud Synchronization
-When an internet connection is established, the `Sync Service` (`/gap/cloud_monitor`) quietly wakes up in the background. It securely pushes batched updates from the local SQLite database to the cloud orchestrator (Supabase). This ensures the central Mission Control dashboard is updated without interrupting real-time physical operations.
+GAP runs out-of-the-box on thread-pooled local **SQLite in Write-Ahead Logging (WAL) mode** or scales to enterprise on-premises **PostgreSQL** clusters across four isolated schemas:
+1. **`gap.db`:** Swarm state (GAPbot, GAPcrawler, GAPdrone, GAPpod), CBBA task bundles, and AAS v3.0 / RAMI 4.0 digital twin models.
+2. **`gap_security.db`:** NIST FIPS 203 (ML-KEM-768) keys, FIPS 204 (ML-DSA-65 / Falcon-512) signatures, RBAC roles, and quantum-safe A/B OTA bootloader manifests.
+3. **`technical_kb.db`:** Hailo HEF / YOLOv8m weights, Gazebo Harmonic PPO RL checkpoints, StanForD 2010 templates, and STANAG 4680 dielectric libraries.
+4. **`telemetry.db`:** High-throughput time-series store for 50 Hz kinematics, 10 Hz Hazmat gas profiles, Hilbert NDT waveforms, and `bat0` mesh topology.
 
-## 3. Web3 Audit Ledger, Zero-Trust Architecture & Compliance
-In sectors like industrial agriculture and forestry, data integrity is critical. We utilize a cryptographic Web3 Audit Ledger integrated with our Zero-Trust architecture.
-*   **Immutable Tracking:** Critical events (mode changes, safety stops, environmental anomalies) are cryptographically signed and verifiable via the `AuditLedger` component in the Mission Control frontend. This creates a transparent 'first-mile traceability' record.
-*   **Compliance-as-Code:** Automated data streams directly to the EU's TRACES system for full EUDR/CSRD compliance.
-*   **Quantum-Resistant Cryptography:** We utilize advanced algorithms (like Falcon/Kyber via `liboqs-python`) to future-proof the integrity of the decentralized data stream against emerging computational threats.
-*   **Security & CRA:** The software exposes CycloneDX SBOMs for the Cyber Resilience Act (CRA) and complies with the EU Machinery Regulation with PL d-compatible E-stops.
+## 2. Decentralized Swarm Mesh (`bat0`) & CBBA Task Auctioning
 
-## 4. Modern Mission Control
-The nervous system of the GAP ecosystem is the modern React/Vite-based Mission Control dashboard. It translates high-level human goals into actionable robotic commands and visualizes the bot's state in real-time. Key frontend features include:
-* **Live Telemetry & Diagnostics:** Comprehensive system health and performance monitoring.
-* **Digital Twin Visualization:** A synchronized 3D representation of the GAPbot for remote inspection and kinematics monitoring.
-* **Lidar Map Rendering:** Real-time 2D/3D point cloud generation for robust situational awareness.
-* **Vision Stream Integration:** High-definition video with edge-computed bounding boxes (YOLOv8) overlaid dynamically.
+* **B.A.T.M.A.N.-adv Layer-2 Mesh (`bat0`):** Kernel-level ad-hoc mesh operating below the IP layer (3.4 ms latency, seamless recovery from up to 40% packet loss, zero master node).
+* **Universal Cross-Domain Capability Matrix & CBBA:** Every incoming mission is decomposed into physical and sensory capability requirements and auctioned in real time (<14.8 ms) via the decentralized **Consensus-Based Bundle Algorithm (CBBA)** across **GAPbot**, **GAPcrawler**, **GAPdrone**, and **GAPpod**.
+
+## 3. Post-Quantum Zero-Trust Security & Compliance-as-Code
+
+* **NIST FIPS 203 & 204 PQC:** ML-KEM-768 key encapsulation and ML-DSA-65 / Falcon-512 digital signatures via `liboqs-python` (`encryption.py`), protecting against "Harvest Now, Decrypt Later" attacks.
+* **EU Data Act (Article 36):** `Terminatable` smart contract base class with multisignature `terminate()` kill switches.
+* **Digital Battery Passport (DBP):** `DIN DKE SPEC 99100` JSON-LD / AAS Submodel continuous State of Health (SOH) and cycle tracking.
+* **EUDR 2023/1115 & EU TRACES NT:** `eudr_validator.py` and `traces_soap_bridge.py` for automated Due Diligence Statements (DDS), plus **StanForD 2010 XML** and **Biometria VIOL 3** (papiNet).
+* **CSRD / ESRS E1 & E4:** Automated iXBRL sustainability reporting and `biodiversity_index_generator.py`.
+* **EU Cyber Resilience Act (CRA) & Functional Safety:** Live CycloneDX SBOM (`/api/compliance/sbom`) and ISO 13849-1 Performance Level d (PL d) E-stops.
+
+## 4. Mission Control & 4D Digital Twin Time-Slider
+
+The Mission Control Desktop UI (Electron / React / Vite / Three.js) provides:
+* **4D Digital Twin Time-Slider:** "DVR for Operations" allowing operators to rewind and fast-forward historical robot states, sensor streams, and CBBA decisions.
+* **Live Telemetry & Diagnostics:** Battery SOH, PQC latency, `bat0` mesh topology, and structural integrity (`Telemetry.tsx`).
+* **3D LiDAR & Voxel Heatmaps:** Real-time point clouds (`LidarMap.tsx`) and 3D `VoxelContaminationMap` overlays.
+* **Edge Vision Stream:** Live camera feeds with <15 ms Hailo NPU bounding boxes (`VisionStream.tsx`).

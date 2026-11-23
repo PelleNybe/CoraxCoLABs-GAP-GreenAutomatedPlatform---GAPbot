@@ -1,33 +1,21 @@
-# GAPdrone - High-Level Bill of Materials (BOM)
+# GAPdrone — Bill of Materials (BOM)
 
-GAPdrone is our airborne Edge AI unit, engineered for unstructured environments, ecological intervention, and swarm coordination. Below is the high-level Bill of Materials.
+**GAPdrone** (`GAPDRONE_MK1`) is a 14.2 kg MTOW heavy-lift autonomous quadrotor (12 km mission radius, 14 m/s sustained wind rating, 300 m AGL ceiling) engineered for under-canopy 3D SLAM, multispectral/thermal reconnaissance, and 5.5 kg multi-modal airlift.
 
-## Flight Control & Navigation
-*   **Flight Controller (FCU):** Pixhawk 6C
-    *   *Purpose:* Real-time, low-latency control of flight dynamics, motor mixing, and sensor fusion. Runs the core PX4 Autopilot stack.
-*   **Positioning:** Dual RTK-GPS Modules
-    *   *Purpose:* Centimeter-level absolute positioning and robust heading estimation in challenging outdoor environments.
-*   **Altitude Sensing:** Precision Barometer & Laser Altimeter (LiDAR Lite v3 or similar)
-    *   *Purpose:* Accurate terrain following and altitude maintenance over irregular canopies or topography.
+## Flight Control & Propulsion
+* **Flight Controller (FCU):** Holybro Pixhawk 6X executing PX4 Autopilot, bridged to ROS 2 Jazzy via **MicroXRCE-DDS** over UART (`TELEM2`).
+* **Airframe & Propulsion:** Heavy-Lift Quadrotor frame with 150 rad/s high-efficiency carbon propellers, BLDC motors, and smart ESCs.
+* **Positioning & Altitude:** Dual RTK-GPS modules, precision barometer, and laser altimeter.
 
 ## Compute & Edge AI
-*   **Companion Computer:** Raspberry Pi 5 (or similar high-performance SBC)
-    *   *Purpose:* Handles high-level mission planning, ROS 2 Offboard Control, and acts as the bridge between the flight controller and the mesh network.
-*   **AI Accelerator:** Hailo-8L NPU (via PCIe/M.2)
-    *   *Purpose:* Hardware-accelerated inference for real-time vision processing (e.g., YOLOv8 for object detection, NDVI analysis) directly on the edge, without cloud dependency.
+* **Companion Computer:** Raspberry Pi 5 (8GB/16GB) + dedicated 5V/5A BEC (`usb_max_current_enable=1`).
+* **AI Accelerator:** Hailo-15 / Hailo-8L NPU (26 TOPS via PCIe M.2 HAT+) for real-time YOLOv8m and thermal/multispectral classification.
 
-## Payload & Sensors
-*   **Primary Vision:** Multi-Spectral Camera Array (RGB + NIR)
-    *   *Purpose:* Capturing high-resolution imagery for real-time ecological analysis, anomaly detection, and mapping.
-*   **Spatial Awareness:** 3D LiDAR (e.g., Ouster or Livox)
-    *   *Purpose:* High-density point cloud generation for obstacle avoidance, structural scanning, and LiDAR-SLAM in GPS-denied or complex environments.
+## Airlift Winch & Sensor Suite
+* **Airlift Winch:** **5.5 kg Electro-Permanent Magnetic Airlift Winch** (fail-safe zero-power magnetic retention) engaging GAPbot's `docking_latch_link`.
+* **3D SLAM:** Ouster OS0 / Livox Mid-360 3D LiDAR + 6-axis IMU running **FAST-LIO2** for GPS-denied under-canopy flight.
+* **Optical & Spectral:** Corax Vision 4K RGB + FLIR Radiometric LWIR Thermal (36.8°C SAR human core & substation hotspot detection) + 5-band downward multispectral array (NDVI, NDRE, VARI, GLI).
 
-## Power & Propulsion
-*   **Propulsion System:** High-Efficiency Brushless DC Motors (BLDC) & ESCs
-    *   *Purpose:* Optimized for heavy-lift capability and extended flight times.
-*   **Power System:** Smart High-Capacity LiPo Battery Pack
-    *   *Purpose:* Intelligent power management, cell balancing, and telemetry reporting to the flight controller.
-
-## Communication
-*   **Mesh Networking:** B.A.T.M.A.N.-adv Mesh Node (e.g., dedicated 5.8GHz or 900MHz radio)
-    *   *Purpose:* Decentralized, robust communication with the GAPbot, other drones, and the Mission Control center, facilitating swarm coordination.
+## Power & Mesh
+* **Wireless Recharging:** **1.2 kW Resonant Wireless Inductive Receiver** for autonomous landing and charging on GAPpod's Aerial Bay.
+* **Mesh & PQC:** B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`) airborne relay + NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65).
