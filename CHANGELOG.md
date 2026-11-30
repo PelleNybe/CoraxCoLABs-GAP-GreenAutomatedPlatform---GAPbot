@@ -5,6 +5,15 @@ All notable changes to the public architectural repository of the GAP ecosystem 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-11-30
+
+### Security & Dependencies
+- Resolved all 9 `pnpm audit` / Dependabot vulnerabilities in `mission-control` (`0 known vulnerabilities found`):
+  - Upgraded `vite` (`8.0.16` → `8.4.0`), `vitest` (`5.0.0` → `5.1.2`, resolving `@vitest/mocker` advisories), and `@vitejs/plugin-react` (`6.0.1` → `6.3.0`).
+  - Added `zod >=4.6.6` override in `mission-control/pnpm-workspace.yaml` and updated `typescript-eslint` (`8.59.1` → `8.74.0`, resolving `minimatch` advisory).
+- Upgraded `mission-control` runtime and dev dependencies to latest compatible versions: `react` & `react-dom` (`19.3.1`), `three` & `@types/three` (`0.187.0`), `@react-three/fiber` (`9.8.2`), `@react-three/drei` (`10.7.9`), `@react-three/postprocessing` (`3.2.2`), `postprocessing` (`6.39.6`), `recharts` (`3.11.3`, removed deprecated `@types/recharts`), `framer-motion` (`14.14.0`), `lucide-react` (`1.84.0`), `eslint` (`10.16.0`), `@eslint/js` (`10.0.1`), `@testing-library/jest-dom` (`8.0.0`), and pinned `jsdom` to `^29.1.1` for Vitest worker compatibility.
+- Updated `mission-control/README.md` with the upgraded tech stack and component overview.
+
 ## [2.0.0] - 2026-11-23
 
 ### Added

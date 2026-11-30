@@ -1,73 +1,29 @@
-# React + TypeScript + Vite
+# GAP Mission Control Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive 3D Digital Twin, live telemetry, Edge AI vision stream, LiDAR point cloud, and Post-Quantum Web3 Audit Ledger frontend for the **Corax CoLAB Green Automated Platform (GAP)**.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **UI & Animation:** React `19.3`, TypeScript `5.9`, Tailwind CSS `3.4`, Framer Motion `14.14`, Lucide React `1.84`
+* **3D & Visualization:** Three.js `0.187`, `@react-three/fiber` `9.8`, `@react-three/drei` `10.7`, `@react-three/postprocessing` `3.2`, Recharts `3.11`
+* **Build, Lint & Test:** Vite `8.4`, Vitest `5.1`, `@testing-library/react` `16.3`, `@testing-library/jest-dom` `8.0`, ESLint `10.16`, `typescript-eslint` `8.74`
 
-## React Compiler
+## Key Components (`src/`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* `App.tsx`: Main Mission Control layout and navigation.
+* `DigitalTwin.tsx`: Synchronized 3D representation of the autonomous unit kinematics.
+* `LidarMap.tsx`: WebGL / Three.js 2D/3D LiDAR point cloud visualization.
+* `VisionStream.tsx`: Live video feed with Hailo NPU YOLOv8m bounding box overlays.
+* `Telemetry.tsx`: Real-time battery SOH, compute, network, and structural metrics.
+* `AuditLedger.tsx`: Web3 / PQC cryptographically signed event log viewer.
+* `Settings.tsx`: Operator preferences and system configuration.
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install        # Install dependencies
+pnpm dev            # Start Vite dev server
+pnpm run lint       # Run ESLint
+pnpm run build      # Type-check (tsc -b) and build production bundle
+pnpm test           # Run Vitest unit tests
 ```
