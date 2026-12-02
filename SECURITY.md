@@ -16,7 +16,7 @@ The GAP ecosystem is built on a **100% On-Premises, Zero-Trust & Post-Quantum Cr
 * **Post-Quantum Cryptography:** NIST FIPS 203 (**ML-KEM-768**) key encapsulation and NIST FIPS 204 (**ML-DSA-65** / **Falcon-512**) digital signatures via `liboqs-python` (`encryption.py`), protecting against "Harvest Now, Decrypt Later" attacks.
 * **Kernel-Level Mesh (`bat0`):** Decentralized B.A.T.M.A.N.-adv Layer-2 ad-hoc mesh operating below the IP layer with mTLS and `mqtt_command_authorizer.py`.
 * **Quantum-Safe A/B OTA:** Atomic A/B partition bootloader verification for signed firmware and Hailo HEF model updates.
-* **EU Cyber Resilience Act (CRA) & Functional Safety:** Continuous CycloneDX SBOM generation (`/api/compliance/sbom`), `granular_rbac.py`, `ai_threat_detection_advanced.py`, and ISO 13849-1 Performance Level d (PL d) E-stops.
+* **EU Cyber Resilience Act (CRA) & Functional Safety:** Continuous CycloneDX 1.6 SBOM generation (`/api/compliance/sbom`), `granular_rbac.py`, `ai_threat_detection_advanced.py`, and ISO 13849-1 Performance Level d (PL d) E-stops.
 
 ## Reporting a Vulnerability
 

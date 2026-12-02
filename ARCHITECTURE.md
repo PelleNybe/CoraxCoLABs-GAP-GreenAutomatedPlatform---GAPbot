@@ -14,7 +14,7 @@ This document provides a structured overview of the Corax CoLAB **Green Automate
 <br>
 Driven by the <strong>Universal Cross-Domain Capability Matrix</strong> and decentralized <strong>Consensus-Based Bundle Algorithm (CBBA)</strong>, the architecture scales horizontally across eight domains:
 <ul>
-  <li><b>1. Industry 4.0 & Logistics:</b> RAMI 4.0 / AAS v3.0 digital twins (<code>AASScadaBridge</code>), OPC-UA/Modbus/MQTT, automated SAP S/4HANA PM & IBM Maximo work orders, 8 m UHF EPC Gen2 RFID.</li>
+  <li><b>1. Industry 4.0 & Logistics:</b> RAMI 4.0 / AAS v3.0 digital twins (<code>AASScadaBridge</code>), OPC-UA/Modbus/EtherNet-IP/MQTT/BACnet/KNX/LoRaWAN/Matter/ISA-95, automated SAP S/4HANA PM & IBM Maximo work orders, 8 m UHF EPC Gen2 RFID.</li>
   <li><b>2. Urban Infrastructure & Smart BMS:</b> District heating substation thermal + ≥74 dB acoustic leak patrols (<code>UrbanFacilityManager</code>), Matter/Thread/Zigbee/BACnet/IP, non-chemical landscaping.</li>
   <li><b>3. Precision Agriculture:</b> 2D IDW soil moisture grids, VRA spot-spraying (up to 85% chemical reduction), YOLOv8m leaf pathology (&lt;15 ms), Bayesian GDD + NDVI yield forecasting.</li>
   <li><b>4. Search & Rescue (SAR):</b> Instant <code>bat0</code> mesh deployment, 4K RGB + 36.8°C LWIR + bioacoustic verification, 50 Hz life-critical emergency override, breadcrumb mesh relays.</li>
@@ -29,14 +29,14 @@ Driven by the <strong>Universal Cross-Domain Capability Matrix</strong> and dece
 
 ## 🌐 System Context: Sovereign 5-Pillar Swarm Topology
 
-The GAP ecosystem runs **100% on-premises** (air-gapped ready) with zero mandatory cloud dependency. All four field units communicate over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** (3.4 ms latency, resilient to 40% packet loss) encrypted with **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)**.
+The GAP ecosystem runs **100% on-premises** (air-gapped ready) with zero mandatory cloud dependency. All four field units communicate over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** (3.4 ms latency, resilient to 40% packet loss) encrypted with **NIST FIPS 203 (ML-KEM-768)**, **FIPS 204 (ML-DSA-65)**, and **FIPS 205 (SLH-DSA)** via native C `pqcrypto` + RFC 6238 TOTP MFA**.
 
 ```mermaid
 flowchart TD
     subgraph "100% On-Premises GAP Platform"
         UI["Mission Control UI<br/>(Electron / React / Vite / 4D Twin)"]
-        Core["Hybrid Core (gap_complete_system.py)<br/>FastAPI (main.py) + Flask (app.py)"]
-        DB[("4 Isolated Schemas (SQLite WAL / PostgreSQL)<br/>gap.db | gap_security.db | technical_kb.db | telemetry.db")]
+        Core["Hybrid Core (gap.backend_core.app_factory:create_app --factory)<br/>FastAPI (main.py) + Flask (app.py)"]
+        DB[("4 Isolated Schemas (SQLite 3 (WAL))<br/>gap.db | domain_telemetry.db | security_audit.db | integrity/offline_queue.db")]
         UI <--> Core
         Core <--> DB
     end
@@ -72,7 +72,7 @@ To minimize attack surface while maximizing real-time throughput, GAP separates 
 * **FastAPI (`main.py`):** Asynchronous high-frequency telemetry, ROS 2 WebBridge streaming, `patrol_endpoints.py`, and `xai_endpoints.py` (EU AI Act Explainable AI).
 * **Flask (`app.py`):** Transactional RBAC (`granular_rbac.py`), JWT/2FA (`auth.py`), and cryptographic audit ledgers (`audit_manager.py`).
 * **38 Core Feature Modules & 200+ Plugins:** Including 165+ AI modules, 15+ industrial protocols (`protocol_manager.py` for OPC-UA, Modbus RTU/TCP, Ethernet/IP, BACnet, MQTT), and 50+ Zero-Trust security modules (`encryption.py`, `ai_threat_detection_advanced.py`, `mqtt_command_authorizer.py`).
-* **Four Isolated Databases (SQLite WAL / PostgreSQL):**
+* **Four Isolated Databases (SQLite 3 (WAL)):**
   1. `gap.db`: Swarm state (GAPbot, GAPcrawler, GAPdrone, GAPpod), CBBA task bundles, and AAS v3.0 digital twin models.
   2. `gap_security.db`: NIST FIPS 203/204 keys, RBAC roles, JWTs, audit trails, and quantum-safe A/B OTA manifests.
   3. `technical_kb.db`: Hailo HEF / YOLOv8m weights, Gazebo Harmonic PPO RL checkpoints, StanForD 2010 templates, and STANAG 4680 dielectric libraries.

@@ -53,6 +53,6 @@ This document summarizes the baseline hardware components across the **4-unit GA
 | **Solar Microgrid** | 2.4 kW Dual-Axis Astronomical Sun-Tracking Bifacial Array | MPPT solar harvesting + 15 kWh LiFePO4 buffer (>6,000 cycles to 80% DoD) |
 | **Battery Swap** | 6-Cartridge Pneumatic Revolver Magazine & Cartesian Gantry | Extracts depleted packs and locks 100% charged packs in **<45 seconds** |
 | **Docking Bays** | Top Dual Aerial Bay (1.2 kW Qi/WPC) + Drive-In Ground Bay | Optical beacon + centering cones for UAV; brass DC contact pins for UGVs |
-| **Comms & Safety** | High-Gain B.A.T.M.A.N.-adv Mast + Starlink + Ultrasonic Weather | 14 m/s flight cutoff interlock, on-premises SQLite WAL / PostgreSQL server |
+| **Comms & Safety** | High-Gain B.A.T.M.A.N.-adv Mast + Starlink + Ultrasonic Weather | 14 m/s flight cutoff interlock, on-premises SQLite 3 (WAL) server |
 
 *Full breakdown: [`hardware/gappod/bom.md`](./hardware/gappod/bom.md)*

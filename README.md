@@ -49,9 +49,9 @@ This project utilizes a <strong>Dual-License structure</strong>:
 
 ## 🌐 The 5-Pillar GAP Cyber-Physical Ecosystem
 
-Corax CoLAB unites the **GAP (Green Automated Platform)** local-first orchestration engine with four specialized cyber-physical units operating as a single self-healing organism over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** secured by **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)** Post-Quantum Cryptography:
+Corax CoLAB unites the **GAP (Green Automated Platform)** local-first orchestration engine with four specialized cyber-physical units operating as a single self-healing organism over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** secured by **NIST FIPS 203 (ML-KEM-768)**, **FIPS 204 (ML-DSA-65)**, and **FIPS 205 (SLH-DSA)** via native C `pqcrypto` + RFC 6238 TOTP MFA** Post-Quantum Cryptography:
 
-1. **GAP Platform (100% On-Premises Brain):** Hybrid FastAPI (`main.py`) + Flask (`app.py`) core (`gap_complete_system.py`) backed by SQLite WAL / PostgreSQL across four isolated schemas (`gap.db`, `gap_security.db`, `technical_kb.db`, `telemetry.db`), Universal Cross-Domain Capability Matrix, decentralized CBBA task auctioning, AAS v3.0 / RAMI 4.0 digital twins with 4D Time-Slider, and ROS 2 Jazzy + Gazebo Harmonic Sim2Real.
+1. **GAP Platform (100% On-Premises Brain):** Hybrid FastAPI (`main.py`) + Flask (`app.py`) core (`gap.backend_core.app_factory:create_app --factory`) backed by SQLite 3 (WAL) across four isolated schemas (`gap.db`, `gap_security.db`, `technical_kb.db`, `telemetry.db`), Universal Cross-Domain Capability Matrix, decentralized CBBA task auctioning, AAS v3.0 / RAMI 4.0 digital twins with 4D Time-Slider, and ROS 2 Jazzy + Gazebo Harmonic Sim2Real.
 2. **GAPbot (18-DOF Bionic Hexapod):** 3.8 kg agile walker (4.5 kg payload, IP67) with 50 Hz CPG + PPO reinforcement learning gait, Split-Belly invertible kinematics, Raspberry Pi 5 + Hailo-15/8L NPU (26 TOPS, <15 ms), NATO STANAG 4680 SFCW GPR + EMI demining head, VRA/soil probes, and dorsal magnetic airlift latch (`docking_latch_link`).
 3. **GAPcrawler (18.5 kg Tracked Heavy Manipulator):** Dual caterpillar tracks with regenerative braking (0.18 m clearance, 6h runtime), 3-DOF hydraulic/electric crane arm (30.0 kg lift, 0.95 m reach), Ultrasonic Pulse-Echo NDT (`UltrasonicNDTEngine`), 10 Hz `GasDetectionEngine` (CH4/CO/H2S/O2) + `chemotactic_gas_navigator.py`, XRF heavy metal spectrometer (As/Pb/Cd vs EPA KM/MKM), and `VoxelContaminationMap`.
 4. **GAPdrone (14.2 kg MTOW Heavy-Lift UAV):** Quadrotor (12 km range, 14 m/s wind rating, 300 m AGL) with Pixhawk 6X + MicroXRCE-DDS, 5.5 kg Electro-Permanent Magnetic Airlift Winch, Corax Vision 4K RGB + FLIR radiometric LWIR thermal + 5-band multispectral (NDVI/NDRE/VARI/GLI), FAST-LIO2 3D LiDAR SLAM (Ouster OS0 / Livox Mid-360), and 1.2 kW wireless inductive charging.
@@ -75,7 +75,7 @@ Corax CoLAB unites the **GAP (Green Automated Platform)** local-first orchestrat
 
 GAP eliminates rigid industry silos. Every incoming mission is decomposed into physical and sensory capability requirements and auctioned in real time via our decentralized **Consensus-Based Bundle Algorithm (CBBA)** to whichever unit holds the highest capability score:
 
-1. **🏭 Industry 4.0, Smart Warehousing & Logistics:** RAMI 4.0 / Asset Administration Shell (AAS v3.0) digital twins via `AASScadaBridge` (OPC-UA, Modbus TCP/RTU, Ethernet/IP, MQTT), automated SAP S/4HANA PM & IBM Maximo work orders from 3-axis FFT vibration/thermal SHM, GPS-denied LiDAR SLAM, and 8 m UHF EPC Gen2 RFID inventory.
+1. **🏭 Industry 4.0, Smart Warehousing & Logistics:** RAMI 4.0 / Asset Administration Shell (AAS v3.0) digital twins via `AASScadaBridge` (OPC-UA, Modbus TCP/RTU, EtherNet/IP, MQTT 5.0, BACnet/IP, KNXnet/IP, LoRaWAN 1.1, Matter 1.3, ISA-95/AAS), automated SAP S/4HANA PM & IBM Maximo work orders from 3-axis FFT vibration/thermal SHM, GPS-denied LiDAR SLAM, and 8 m UHF EPC Gen2 RFID inventory.
 2. **🌉 Urban Infrastructure, Smart BMS & Facilities:** District heating substation patrol (`UrbanFacilityManager`) with radiometric LWIR thermal + ≥74 dB ultrasonic steam leak detection, emergency valve shutoff, Matter/Thread/Zigbee/BACnet/IP BMS bridge, and precision non-chemical urban park landscaping (`LandscapingOrchestrator`).
 3. **🌾 Precision Agriculture & Smart Farming:** 2D IDW soil moisture grid mapping (`SoilMoistureGridMapper`), Variable-Rate Application (`VariableRateApplicationEngine`) with drought throttling and velocity-adaptive PWM spot-spraying (up to 85% agrochemical reduction), YOLOv8m leaf pathology (<15 ms), and Bayesian GDD + NDVI yield forecasting (`CropYieldForecaster`).
 4. **🚨 Search & Rescue (SAR) & Disaster Response:** Instant off-grid B.A.T.M.A.N.-adv (`bat0`) deployment, multimodal 4K RGB + 36.8°C radiometric LWIR + bioacoustic survivor verification, **50 Hz life-critical emergency override**, dynamic CBBA rescue re-tasking (GAPdrone spotlight + GAPcrawler 30 kg rubble lift), and subsurface breadcrumb mesh relays.
@@ -140,7 +140,7 @@ flowchart LR
 ## 🛡️ Quality Assurance, Security & 2026 Regulatory Readiness
 
 * **Master System Audit 2026:** Technical due diligence resulting in a **1.245 MSEK IP Valuation** (830h @ 1,500 SEK/h), verifying hardware-software parity, DVC reproducibility, and [Inclusive Design Guidelines](./INCLUSIVE_DESIGN_GUIDELINES.md).
-* **Post-Quantum Zero-Trust Security:** Kernel-level B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`, 3.4 ms latency, up to 40% packet loss recovery) secured by **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)** via `liboqs-python`, Quantum-Safe A/B OTA bootloaders, `granular_rbac.py`, `mqtt_command_authorizer.py`, and `ai_threat_detection_advanced.py`.
+* **Post-Quantum Zero-Trust Security:** Kernel-level B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`, 3.4 ms latency, up to 40% packet loss recovery) secured by **NIST FIPS 203 (ML-KEM-768)**, **FIPS 204 (ML-DSA-65)**, and **FIPS 205 (SLH-DSA)** via native C `pqcrypto` + RFC 6238 TOTP MFA** via `liboqs-python`, Quantum-Safe A/B OTA bootloaders, `granular_rbac.py`, `mqtt_command_authorizer.py`, and `ai_threat_detection_advanced.py`.
 * **EU AI Act & Functional Safety:** Transparent decision-making via `xai_endpoints.py`, deterministic GSL LLM-to-motor safety translation, **ISO 13849-1 Performance Level d (PL d)** E-stops, and **ISO 10218** / EU Machinery Regulation (EU 2023/1230) compliance.
 * **Compliance-as-Code:**
   * **EUDR 2023/1115 & EU TRACES NT:** Automated GeoJSON validation (`eudr_validator.py`) & SOAP DDS submission (`traces_soap_bridge.py`).
@@ -148,7 +148,7 @@ flowchart LR
   * **EU Data Act (Article 36):** `Terminatable` multisig smart contract kill switches.
   * **Digital Battery Passport (DBP):** `DIN DKE SPEC 99100` JSON-LD / AAS Submodel continuous SOH & cycle tracking.
   * **CSRD / ESRS E1 & E4:** Automated iXBRL sustainability reporting & `biodiversity_index_generator.py`.
-  * **EU Cyber Resilience Act (CRA):** Live CycloneDX SBOM generation (`/api/compliance/sbom`).
+  * **EU Cyber Resilience Act (CRA):** Live CycloneDX 1.6 SBOM generation (`/api/compliance/sbom`).
 
 ---
 

@@ -10,12 +10,12 @@ The **Green Automated Platform (GAP)** is built on a sovereign, **100% on-premis
 
 ## 1. Hybrid Backend Core & 4-Database Isolation
 
-GAP is unified via `gap_complete_system.py` with over 153 API endpoint files, combining:
+GAP is unified via `gap.backend_core.app_factory:create_app --factory` with over 153 API endpoint files, combining:
 * **FastAPI (`main.py`):** High-frequency asynchronous telemetry, ROS 2 WebBridge streaming, `patrol_endpoints.py`, and `xai_endpoints.py` (EU AI Act Explainable AI).
 * **Flask (`app.py`):** Transactional RBAC governance (`granular_rbac.py`), JWT/2FA (`auth.py`), and cryptographic audit logging (`audit_manager.py`).
 * **38 Core Feature Modules & 200+ Plugins:** Including 165+ AI modules, 15+ industrial protocols (`protocol_manager.py` for OPC-UA / AAS v3.0, Modbus RTU/TCP, Ethernet/IP, BACnet, MQTT), and 50+ Zero-Trust security modules.
 
-GAP runs out-of-the-box on thread-pooled local **SQLite in Write-Ahead Logging (WAL) mode** or scales to enterprise on-premises **PostgreSQL** clusters across four isolated schemas:
+GAP runs out-of-the-box on thread-pooled local **SQLite in Write-Ahead Logging (WAL) mode** or scales to isolated **SQLite 3 (WAL)** schemas across four isolated schemas:
 1. **`gap.db`:** Swarm state (GAPbot, GAPcrawler, GAPdrone, GAPpod), CBBA task bundles, and AAS v3.0 / RAMI 4.0 digital twin models.
 2. **`gap_security.db`:** NIST FIPS 203 (ML-KEM-768) keys, FIPS 204 (ML-DSA-65 / Falcon-512) signatures, RBAC roles, and quantum-safe A/B OTA bootloader manifests.
 3. **`technical_kb.db`:** Hailo HEF / YOLOv8m weights, Gazebo Harmonic PPO RL checkpoints, StanForD 2010 templates, and STANAG 4680 dielectric libraries.
@@ -33,7 +33,7 @@ GAP runs out-of-the-box on thread-pooled local **SQLite in Write-Ahead Logging (
 * **Digital Battery Passport (DBP):** `DIN DKE SPEC 99100` JSON-LD / AAS Submodel continuous State of Health (SOH) and cycle tracking.
 * **EUDR 2023/1115 & EU TRACES NT:** `eudr_validator.py` and `traces_soap_bridge.py` for automated Due Diligence Statements (DDS), plus **StanForD 2010 XML** and **Biometria VIOL 3** (papiNet).
 * **CSRD / ESRS E1 & E4:** Automated iXBRL sustainability reporting and `biodiversity_index_generator.py`.
-* **EU Cyber Resilience Act (CRA) & Functional Safety:** Live CycloneDX SBOM (`/api/compliance/sbom`) and ISO 13849-1 Performance Level d (PL d) E-stops.
+* **EU Cyber Resilience Act (CRA) & Functional Safety:** Live CycloneDX 1.6 SBOM (`/api/compliance/sbom`) and ISO 13849-1 Performance Level d (PL d) E-stops.
 
 ## 4. Mission Control & 4D Digital Twin Time-Slider
 

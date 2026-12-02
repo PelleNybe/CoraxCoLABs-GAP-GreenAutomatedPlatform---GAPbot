@@ -5,6 +5,15 @@ All notable changes to the public architectural repository of the GAP ecosystem 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - 2026-12-02
+
+### Synchronized with GAP `v2.0.0-enterprise-rc1`
+- **Native NIST PQC & MFA:** Updated architecture & security documentation to reflect native compiled C `pqcrypto` (**NIST FIPS 203 ML-KEM**, **FIPS 204 ML-DSA**, **FIPS 205 SLH-DSA**), Fernet-encrypted persistent keystores with rotation (`POST /auth/pqc/rotate-keys`), and **RFC 6238 TOTP MFA**.
+- **Database Ground Truth:** Aligned all architecture, BOM, and LLM docs from `SQLite WAL / PostgreSQL` to **SQLite 3 (WAL Mode)** across the 4 isolated schemas (`gap.db`, `domain_telemetry.db`, `security_audit.db`, `integrity/offline_queue.db`), and updated backend entrypoint from legacy `gap_complete_system.py` to `gap.backend_core.app_factory:create_app --factory`.
+- **9 Verified Industrial & IoT Protocols:** Expanded protocol documentation to all 9 verified protocols (`OPC-UA`, `Modbus TCP/RTU`, `EtherNet/IP`, `MQTT 5.0`, `BACnet/IP`, `KNXnet/IP`, `LoRaWAN 1.1`, `Matter 1.3`, `ISA-95/AAS` + Eclipse EDC) and updated CRA compliance references to **CycloneDX 1.6 SBOM**.
+- **Repository Hygiene:** Removed temporary PR/commit text files from repository root (`commit_msg.txt`, `pr-body.md`, `pr_body.md`, `pr_description.txt`).
+- **Security Patch (`mission-control`):** Added `cross-spawn >=7.1.0` override (resolving critical CVE `GHSA-ghv9-86vm-4v8m`, bringing `pnpm audit` to **0 vulnerabilities**).
+
 ## [2.0.1] - 2026-11-30
 
 ### Security & Dependencies

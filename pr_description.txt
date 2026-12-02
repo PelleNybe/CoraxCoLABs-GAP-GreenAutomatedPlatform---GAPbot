@@ -1,8 +1,0 @@
-💡 **What:** Replaced the `Array.from().map().join('')` implementation of `generateHash` with a pre-allocated hex-lookup table and string concatenation.
-
-🎯 **Why:** The previous implementation in `AuditLedger.tsx` allocated a large number of arrays per hash generation and performed slow string conversions. This optimization eliminates the intermediate arrays entirely during the burst hashing and converts buffer iterations into extremely fast string concatenation.
-
-📊 **Measured Improvement:**
-- **Baseline:** ~57.7 ms per 10k hash generations
-- **Optimized:** ~10.0 ms per 10k hash generations
-- **Improvement:** This change is roughly **5.7x faster** (an 82% time reduction) and drastically decreases memory pressure during large `setLogs` bursts.

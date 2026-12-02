@@ -15,4 +15,4 @@
 ## Communications, Weather Interlocks & Edge Server
 * **Comms Mast:** High-gain **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** mast (15+ km range) + **Starlink** high-performance satellite edge gateway.
 * **Weather Safety Interlocks:** Ultrasonic anemometer (**14 m/s flight cutoff interlock**), barometric, and precipitation sensors.
-* **On-Premises Server:** Local-first SQLite WAL / PostgreSQL fleet edge controller secured with NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65).
+* **On-Premises Server:** Local-first SQLite 3 (WAL) fleet edge controller secured with NIST FIPS 203 (ML-KEM-768) & FIPS 204 (ML-DSA-65).

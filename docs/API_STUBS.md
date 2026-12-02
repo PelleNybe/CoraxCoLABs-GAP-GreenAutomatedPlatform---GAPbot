@@ -2,7 +2,7 @@
 
 This document outlines the theoretical API interfaces provided by the Mission Control Dashboard for external integration. These endpoints allow third-party systems (such as governmental SCADA networks or private enterprise audit tools) to fetch verified, cryptographically signed telemetry and environmental impact data to prove EUDR (EU Deforestation Regulation) compliance.
 
-> **Note:** The actual backend implementation, database schemas (SQLite/PostgreSQL), and `liboqs` signing logic are maintained in our private enterprise repository. This document serves as an architectural blueprint for hardware and integration partners.
+> **Note:** The actual backend implementation, database schemas (SQLite 3 (WAL)), and `liboqs` signing logic are maintained in our private enterprise repository. This document serves as an architectural blueprint for hardware and integration partners.
 
 ---
 

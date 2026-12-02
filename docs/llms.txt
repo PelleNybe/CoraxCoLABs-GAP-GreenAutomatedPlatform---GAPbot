@@ -2,13 +2,13 @@
 
 **Developed and maintained by [Corax CoLAB AB](https://coraxcolab.com)**
 
-Corax CoLAB operates at the intersection of autonomous multi-modal robotics, sub-15ms Hailo Edge AI, and regulatory-grade industrial, forestry, and defense compliance. The Green Automated Platform (GAP) is a **100% on-premises** orchestration engine uniting a 4-unit cyber-physical fleet—**GAPbot**, **GAPcrawler**, **GAPdrone**, and **GAPpod**—over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** secured by **NIST FIPS 203 (ML-KEM-768)** and **FIPS 204 (ML-DSA-65 / Falcon-512)** Post-Quantum Cryptography.
+Corax CoLAB operates at the intersection of autonomous multi-modal robotics, sub-15ms Hailo Edge AI, and regulatory-grade industrial, forestry, and defense compliance. The Green Automated Platform (GAP) is a **100% on-premises** orchestration engine uniting a 4-unit cyber-physical fleet—**GAPbot**, **GAPcrawler**, **GAPdrone**, and **GAPpod**—over a kernel-level **B.A.T.M.A.N.-adv Layer-2 mesh (`bat0`)** secured by **NIST FIPS 203 (ML-KEM-768)**, **FIPS 204 (ML-DSA-65)**, and **FIPS 205 (SLH-DSA)** via native C  + RFC 6238 TOTP MFA** Post-Quantum Cryptography.
 
 ---
 
 ## The 5-Pillar Ecosystem
 
-1. **GAP Platform (100% On-Premises Brain):** Hybrid FastAPI (`main.py`) + Flask (`app.py`) core (`gap_complete_system.py`) across 4 isolated schemas (`gap.db`, `gap_security.db`, `technical_kb.db`, `telemetry.db` in SQLite WAL or PostgreSQL), Universal Cross-Domain Capability Matrix, decentralized CBBA task auctioning (<14.8 ms), AAS v3.0 / RAMI 4.0 digital twins, 4D Time-Slider, 38 core feature modules, and 200+ plugins.
+1. **GAP Platform (100% On-Premises Brain):** Hybrid FastAPI (`main.py`) + Flask (`app.py`) core (`gap.backend_core.app_factory:create_app --factory`) across 4 isolated schemas (`gap.db`, `gap_security.db`, `technical_kb.db`, `telemetry.db` in SQLite 3 (WAL)), Universal Cross-Domain Capability Matrix, decentralized CBBA task auctioning (<14.8 ms), AAS v3.0 / RAMI 4.0 digital twins, 4D Time-Slider, 38 core feature modules, and 200+ plugins.
 2. **GAPbot (18-DOF Bionic Hexapod):** 3.8 kg, 4.5 kg payload, IP67, 50 Hz CPG + PPO RL gait (Gazebo Harmonic Sim2Real), Split-Belly invertible kinematics, RPi 5 + Hailo-15/8L (26 TOPS, <15 ms), NATO STANAG 4680 SFCW GPR (0.5–4.0 GHz, 35 cm) + EMI demining head, `mine_marker_link`, `docking_latch_link`, `solar_seek.py`, and <45s GAPpod swap.
 3. **GAPcrawler (Tracked Heavy Manipulator):** 18.5 kg, 0.18 m clearance, 6h runtime, dual caterpillar tracks with regenerative braking, 3-DOF hydraulic/electric crane (30.0 kg lift, 0.95 m reach), `UltrasonicNDTEngine` (Hilbert A-scan), 10 Hz `GasDetectionEngine` (CH4/CO/H2S/O2) + `chemotactic_gas_navigator.py`, XRF `SpectrometryEngine` (As/Pb/Cd vs EPA KM/MKM), and `VoxelContaminationMap`.
 4. **GAPdrone (Heavy-Lift Aerial Winch):** 14.2 kg MTOW, 12 km range, 14 m/s wind rating, 300 m AGL, Pixhawk 6X + ROS 2 Jazzy / MicroXRCE-DDS, 5.5 kg Electro-Permanent Magnetic Airlift Winch, Corax Vision 4K + FLIR radiometric LWIR (36.8°C SAR) + 5-band NDVI/NDRE/VARI/GLI, FAST-LIO2 3D LiDAR SLAM (Ouster OS0 / Livox Mid-360), and 1.2 kW wireless inductive charging.
@@ -27,5 +27,5 @@ Corax CoLAB operates at the intersection of autonomous multi-modal robotics, sub
 ## Frameworks, Benchmarks & Compliance
 * **Robotics & Simulation:** ROS 2 Jazzy Jalisco, Gazebo Harmonic Sim2Real, Pixhawk 6X/6C via MicroXRCE-DDS.
 * **Edge AI Benchmarks:** Hailo-15 / Hailo-8L (26 TOPS @ 2.5W, 35 FPS YOLOv8m, 8 ms latency) vs Cloud T4 GPU (70–250W+, 80–200 ms+); up to 80% energy reduction.
-* **Security & Standards:** NIST FIPS 203 (ML-KEM-768), NIST FIPS 204 (ML-DSA-65 / Falcon-512), EU AI Act (`xai_endpoints.py`), EU Data Act Art. 36 (`Terminatable` multisig), Digital Battery Passport (`DIN DKE SPEC 99100`), CSRD/ESRS iXBRL, ISO 13849-1 PL d, ISO 10218, CycloneDX SBOM (`/api/compliance/sbom`).
+* **Security & Standards:** NIST FIPS 203 (ML-KEM-768), NIST FIPS 204 (ML-DSA-65 / Falcon-512), EU AI Act (`xai_endpoints.py`), EU Data Act Art. 36 (`Terminatable` multisig), Digital Battery Passport (`DIN DKE SPEC 99100`), CSRD/ESRS iXBRL, ISO 13849-1 PL d, ISO 10218, CycloneDX 1.6 SBOM (`/api/compliance/sbom`).
 * **Valuation:** Master System Audit 2026 — 1.245 MSEK IP Valuation (830h @ 1,500 SEK/h).
