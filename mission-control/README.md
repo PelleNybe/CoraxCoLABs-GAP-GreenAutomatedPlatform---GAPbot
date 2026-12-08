@@ -12,6 +12,7 @@ Interactive 3D Digital Twin, live telemetry, Edge AI vision stream, LiDAR point 
 
 * `App.tsx`: Main Mission Control layout and navigation.
 * `DigitalTwin.tsx`: Synchronized 3D representation of the autonomous unit kinematics.
+* `SwarmFleet.tsx`: 4-unit autonomous fleet overview (**GAPbot**, **GAPcrawler**, **GAPdrone**, **GAPpod**), `bat0` / NIST FIPS 203/204 status, and interactive CBBA Capability Matcher.
 * `LidarMap.tsx`: WebGL / Three.js 2D/3D LiDAR point cloud visualization.
 * `VisionStream.tsx`: Live video feed with Hailo NPU YOLOv8m bounding box overlays.
 * `Telemetry.tsx`: Real-time battery SOH, compute, network, and structural metrics.

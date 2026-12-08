@@ -155,10 +155,15 @@ flowchart LR
 ## 🔬 Technical Showcases & Public Interfaces
 
 Explore the architectural stubs, BOMs, and ROS 2 interfaces in this repository:
-* [`public_interfaces/`](./public_interfaces): `ament_cmake` ROS 2 package (`AIInferenceResult.msg`, `SwarmCapabilityBid.msg`, `HazmatTelemetry.msg`, `MicrogridStatus.msg`, `PayloadDrop.srv`, `BatterySwapRequest.srv`).
-* [`gap_zero_trust/`](./gap_zero_trust): Zero-Trust PQC handshake showcase & unit tests.
+* [`public_interfaces/`](./public_interfaces): `ament_cmake` ROS 2 package (`AIInferenceResult.msg`, `CiedDetection.msg`, `SwarmCapabilityBid.msg`, `HazmatTelemetry.msg`, `MicrogridStatus.msg`, `AirliftCommand.srv`, `PayloadDrop.srv`, `BatterySwapRequest.srv`).
+* [`gapbot_cied_kinematics/`](./gapbot_cied_kinematics): 18-DOF Split-Belly kinematics, NATO STANAG 4680 C-IED GPR/EMI, and 5-stage aerial airlift interface stubs & tests.
+* [`gapcrawler_ndt_hazmat/`](./gapcrawler_ndt_hazmat): 30 kg 3-DOF crane envelope, 10 Hz multi-gas Hazmat, Swedish EPA KM/MKM spectrometry, and Ultrasonic NDT stubs & tests.
+* [`gappod_microgrid/`](./gappod_microgrid): 2.4 kW solar microgrid, `<45s` 6-slot pneumatic battery swap carousel, 1.2 kW inductive pad, and 14 m/s flight interlock stubs & tests.
 * [`gapdrone_edge_ai/`](./gapdrone_edge_ai): Hailo NPU airborne inference pipeline & unit tests.
-* [`src/gap_mesh_comm/`](./src/gap_mesh_comm): ROS 2 B.A.T.M.A.N.-adv swarm communicator node.
+* [`gap_zero_trust/`](./gap_zero_trust): Zero-Trust PQC handshake showcase & unit tests.
+* [`src/gap_mesh_comm/`](./src/gap_mesh_comm): 4-unit ROS 2 B.A.T.M.A.N.-adv swarm communicator & CBBA capability matcher.
+* [`mission-control/`](./mission-control): React/Vite/Three.js Mission Control dashboard with 4-unit `SwarmFleet` & interactive CBBA Capability Matcher.
+* [`simulation_stubs/`](./simulation_stubs): Gazebo Harmonic world (`gap_forest_world.sdf`) and 4-unit swarm bringup (`gap_swarm_bringup.launch.py`).
 * [`hardware/`](./hardware): Bills of Materials for `gapbot`, `gapcrawler`, `gapdrone`, and `gappod`.
 * [`docs/`](./docs): Platform architecture, hardware specs, AI & vision, 8 operational domains, and `llms.txt`.
 

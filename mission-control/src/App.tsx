@@ -6,14 +6,16 @@ import LidarMap from './LidarMap';
 import VisionStream from './VisionStream';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Activity, Camera, Box, Key, Compass } from 'lucide-react';
+import { Activity, Camera, Box, Key, Compass, Layers } from 'lucide-react';
 import DigitalTwin from './DigitalTwin';
+import SwarmFleet from './SwarmFleet';
 
 function App() {
   const [activeTab, setActiveTab] = useState(0);
 
   const tabs = [
     { name: 'Digital Twin', icon: Box, id: 'twin' },
+    { name: 'Swarm Fleet', icon: Layers, id: 'fleet' },
     { name: 'Vision Stream', icon: Camera, id: 'vision' },
     { name: 'Lidar Map', icon: Compass, id: 'lidar' },
     { name: 'Audit Ledger', icon: Key, id: 'ledger' },
@@ -27,7 +29,7 @@ function App() {
       <div className="w-64 border-r border-surfaceHighlight bg-surface/80 flex flex-col backdrop-blur-xl z-10 shadow-xl">
         <div className="p-6 border-b border-surfaceHighlight">
           <h1 className="text-xl font-bold text-primary-400 tracking-wider flex items-center gap-2">
-            GAP<span className="text-textMuted">bot</span>
+            GAP<span className="text-textMuted">Swarm</span>
             <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
           </h1>
           <p className="text-xs text-textFaint mt-1 uppercase tracking-widest font-semibold">Mission Control</p>
@@ -68,7 +70,7 @@ function App() {
              <div className="w-1.5 h-1.5 rounded-full bg-primary-500 shadow-glow-primary" />
              SYSTEM ONLINE
           </div>
-          <span className="text-primary-400/80 tracking-widest text-[10px]">SECURE CONNECTION</span>
+          <span className="text-primary-400/80 tracking-widest text-[10px]">bat0 • FIPS 203/204 PQC</span>
         </div>
       </div>
 
@@ -102,11 +104,12 @@ function App() {
 
             <div className="flex-1 border border-surfaceHighlight/80 rounded-2xl bg-surface/60 backdrop-blur-xl overflow-hidden relative shadow-2xl pointer-events-auto ring-1 ring-white/5">
                 {activeTab === 0 && <DigitalTwin />}
-                {activeTab === 1 && <VisionStream />}
-                {activeTab === 2 && <LidarMap />}
-                {activeTab === 3 && <AuditLedger />}
-                {activeTab === 4 && <Telemetry />}
-                {activeTab === 5 && <Settings />}
+                {activeTab === 1 && <SwarmFleet />}
+                {activeTab === 2 && <VisionStream />}
+                {activeTab === 3 && <LidarMap />}
+                {activeTab === 4 && <AuditLedger />}
+                {activeTab === 5 && <Telemetry />}
+                {activeTab === 6 && <Settings />}
             </div>
           </motion.div>
         </AnimatePresence>

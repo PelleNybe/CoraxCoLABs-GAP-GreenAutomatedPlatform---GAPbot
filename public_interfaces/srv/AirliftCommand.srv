@@ -1,0 +1,15 @@
+# AirliftCommand.srv
+# Coordinates the 5-stage Mars-Rover class automated aerial airlift protocol
+# between GAPdrone (5.5 kg Electro-Permanent Magnetic Winch) and GAPbot (docking_latch_link).
+
+# Request
+string drone_id
+string ground_unit_id           # e.g., "gapbot_01"
+float32 payload_mass_kg         # Must be <= 5.5 kg winch limit
+geometry_msgs/Point32 pickup_coordinates
+geometry_msgs/Point32 dropoff_coordinates
+---
+# Response
+bool accepted
+uint8 current_stage             # 1:Rendezvous, 2:MagneticLatch, 3:Lift, 4:Traverse, 5:Touchdown
+string status_message
